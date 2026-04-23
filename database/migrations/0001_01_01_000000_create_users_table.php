@@ -15,8 +15,13 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
+            $table->string('nacionalidade');
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('bi')->unique();
+            $table->string('student_id')->unique();
+            $table->string('curso');
+            $table->string('regime');
             $table->rememberToken();
             $table->timestamps();
         });
