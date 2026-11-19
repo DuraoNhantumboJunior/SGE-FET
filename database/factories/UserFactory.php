@@ -27,10 +27,27 @@ class UserFactory extends Factory
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
+            'contacto' => '84'.fake()->numerify('#######'),
+            'nacionalidade' => 'Moçambicana',
+            'bi' => fake()->unique()->numerify('110#########').fake()->randomLetter(),
+            'student_id' => fake()->unique()->numerify('01.####.20##'),
+            'curso' => 'Licenciatura em Informática',
+            'habilitacoes' => 'Desenvolvimento de Sistemas',
+            'regime' => 'laboral',
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
+    }
+
+    /**
+     * Utilizador com nível de administrador.
+     */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_ADMIN,
+        ]);
     }
 
     /**
